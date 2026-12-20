@@ -18,6 +18,12 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 app = FastAPI(title="AI Job Match & Interview Coach")
+from fastapi import Response
+
+@app.get("/favicon.ico", include_in_schema=False)
+def favicon():
+    return Response(status_code=204)
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
