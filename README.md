@@ -19,7 +19,7 @@ python -m venv .venv
 pip install -r requirements.txt
 uvicorn api.index:app --reload
 ```
-Open http://127.0.0.1:8000
+Open http://127.0.0.1:8001
 
 ## Deploy to Vercel
 1. Push this folder to a GitHub repository.
