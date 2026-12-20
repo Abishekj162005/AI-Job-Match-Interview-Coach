@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101a35">
+<title>CareerPilot | AI Job Match & Interview Coach</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="brand"><div class="brand-mark">CP</div><div>CareerPilot<small>AI JOB MATCH & INTERVIEW COACH</small></div></div>
+    <div class="top-meta">● &nbsp; Gemini-powered interview practice</div>
+  </div>
+</header>
+<section class="hero">
+  <div class="hero-inner">
+    <div class="eyebrow">Your career preparation workspace</div>
+    <h1>Make your next career move with more clarity.</h1>
+    <p>Compare your resume with a job description, identify skills to strengthen, and prepare for interviews with a focused practice plan.</p>
+    <div class="hero-points"><span class="hero-point">01 &nbsp; Resume insights</span><span class="hero-point">02 &nbsp; Skill gap review</span><span class="hero-point">03 &nbsp; Interview practice</span></div>
+  </div>
+</section>
+
+<main class="shell">
+  <div class="section-heading">
+    <div><h2>Resume match analysis</h2><p>Start with your resume and the role you want to apply for.</p></div>
+    <span class="step-tag">STEP 01</span>
+  </div>
+
+  <section class="grid-main">
+    <div class="card">
+      <h3>Build your job match report</h3>
+      <p class="sub">Upload one resume and paste the job description you're targeting.</p>
+
+      <label class="field-label" for="resume">Your resume</label>
+      <input id="resume" type="file" accept=".pdf,.docx,.txt" hidden>
+      <div class="drop-zone" id="dropZone" role="button" tabindex="0" aria-label="Choose or drop your resume">
+        <div class="upload-icon">↑</div>
+        <strong>Drop your resume here or browse files</strong>
+        <span>PDF, DOCX or TXT · Maximum recommended size 5 MB</span>
+        <div class="file-info" id="fileInfo"></div>
+      </div>
+
+      <label class="field-label" for="jd">Job description</label>
+      <textarea id="jd" placeholder="Paste the responsibilities, requirements and skills from the job description..."></textarea>
+      <div class="field-hint">Tip: Include the full job description for a more useful comparison.</div>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="analyzeBtn" type="button">Analyze job match&nbsp; →</button>
+        <button class="btn btn-soft" id="clearBtn" type="button">Clear form</button>
+      </div>
+
+      <div class="results" id="results" aria-live="polite">
+        <div class="result-top">
+          <div class="score-box"><div class="score-label">Overall match indicator</div><div class="score-number" id="matchScore">0%</div><div class="score-caption">A prototype estimate based on text similarity and detected skills.</div></div>
+          <div class="metric-stack">
+            <div class="metric"><strong id="skillCoverage">0%</strong><span>Job skill coverage</span></div>
+            <div class="metric"><strong id="textSimilarity">0%</strong><span>Text similarity</span></div>
+            <div class="metric"><strong id="matchedCount">0</strong><span>Matched skills</span></div>
+            <div class="metric"><strong id="missingCount">0</strong><span>Skills to review</span></div>
+          </div>
+        </div>
+        <div class="result-actions">
+          <h3>Match breakdown</h3>
+          <div class="btn-row" style="margin:0"><button class="btn btn-soft" id="copyReportBtn" type="button">Copy report</button><button class="btn btn-soft" id="downloadReportBtn" type="button">Download report</button></div>
+        </div>
+        <div class="skill-columns">
+          <div class="skill-panel"><h4>✓ Skills detected in both</h4><div class="chips" id="matchedSkills"></div></div>
+          <div class="skill-panel"><h4>＋ Job skills not found in resume</h4><div class="chips" id="missingSkills"></div></div>
+        </div>
+        <div class="recommendations"><h4>Suggested next steps</h4><ul id="recommendations"></ul></div>
+        <p class="disclaimer" id="analysisNote">This is a keyword and text-similarity prototype, not a hiring decision or a validated ATS score. Check the results manually and only add skills that reflect your real experience.</p>
+      </div>
+    </div>
+
+    <aside class="card side-card">
+      <div class="side-icon">✦</div>
+      <h3>What you'll get</h3>
+      <p class="sub">A practical starting point for tailoring your application.</p>
+      <div class="feature"><div class="feature-check">✓</div><div><strong>Resume skill scan</strong><span>Extracts supported skills from PDF, DOCX and text resumes.</span></div></div>
+      <div class="feature"><div class="feature-check">✓</div><div><strong>Job requirement comparison</strong><span>Shows detected matches and skills worth reviewing.</span></div></div>
+      <div class="feature"><div class="feature-check">✓</div><div><strong>Actionable report</strong><span>Copy your results or save a text report for later.</span></div></div>
+      <div class="feature"><div class="feature-check">✓</div><div><strong>Interview practice</strong><span>Build a question set based on your target role and focus area.</span></div></div>
+    </aside>
+  </section>
+
+  <div class="section-heading">
+    <div><h2>Interview practice coach</h2><p>Choose a practice area and work through questions at your own pace.</p></div>
+    <span class="step-tag">STEP 02</span>
+  </div>
+
+  <section class="interview-grid">
+    <div class="card controls-card">
+      <h3>Set up your practice</h3>
+      <p class="sub">Choose the role and interview area you want to prepare for.</p>
+      <div class="control-group"><label class="field-label" for="role">Target role</label><input id="role" type="text" value="AI Engineer" placeholder="Example: AI Engineer"></div>
+      <div class="control-group"><label class="field-label" for="category">Question category</label><select id="category"><option value="mixed">Mixed practice</option><option value="technical">Technical</option><option value="hr">HR and introduction</option><option value="behavioral">Behavioral</option><option value="project">Project explanation</option></select></div>
+      <div class="control-group"><label class="field-label" for="questionCount">Number of questions</label><select id="questionCount"><option value="5">5 questions</option><option value="8" selected>8 questions</option><option value="10">10 questions</option><option value="12">12 questions</option></select></div>
+      <div class="btn-row"><button class="btn btn-primary" id="generateBtn" type="button">Generate Gemini questions&nbsp; →</button></div>
+      <p class="disclaimer">Gemini creates role-specific questions. Write an answer and request personalized feedback from the AI interviewer.</p>
+    </div>
+
+    <div class="card">
+      <div class="question-toolbar">
+        <div><h3 style="margin:0">Your practice set</h3><p class="sub" id="questionSubtitle" style="margin:4px 0 0">Your questions will appear here.</p></div>
+        <div class="progress-wrap"><div class="progress-label"><span>Practice progress</span><span id="progressText">0 / 0 done</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div></div>
+      </div>
+      <div class="question-empty" id="questionEmpty">No questions generated yet.<br>Choose a role and click <strong>Generate questions</strong> to begin.</div>
+      <div class="question-list" id="questionList"></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">CareerPilot · AI Job Match & Interview Coach · Prototype for learning and interview preparation</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script src="/static/js/app.js" defer></script>
+</body>
+</html>
